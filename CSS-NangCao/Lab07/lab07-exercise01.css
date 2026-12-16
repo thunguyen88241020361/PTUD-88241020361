@@ -1,0 +1,25 @@
+/* Exercise 7.1 - Document Flow */
+div.entry {
+ background-color: #FFF8DC;
+}
+
+div.entryContent {
+ background-color: #F0F8FF;
+}
+
+/* Step 3: span chuyen tu inline sang block */
+h1 span {
+  color: #8B0000;
+  font-size: 1.5em;
+  display: block;
+}
+
+/* Step 4: li chuyen tu block sang inline (nam tren mot dong) */
+li {
+  display: inline;
+}
+
+/* Step 5: img chuyen tu inline sang block (moi anh mot dong) */
+div img {
+  display: block;
+}

@@ -1,0 +1,31 @@
+/* Exercise 7.4 - Stacking using z-index */
+body {
+   font-size: 1.1em;
+}
+
+/* Step 2: chi them position: absolute
+   Step 3: figure z-index: 5;  figcaption z-index: 1  -> figure KHONG nam tren caption (caption la con cua figure)
+   Step 4: figure z-index: 1;  figcaption z-index: -1 -> caption nam duoi anh
+   Step 5 (ket qua cuoi): figure z-index: -1; figcaption z-index: 1
+           -> ca figure va figcaption deu nam duoi doan van ban
+*/
+figure {
+   background-color: #EDEDDD;
+   border: 1pt solid #A8A8A8;
+   padding: 5px;
+   width: 150px;
+   top: 150px;
+   left: 200px;
+   position: absolute;
+   z-index: -1;
+}
+
+figcaption {
+   font-size: 1.25em;
+   background-color: yellow;
+   padding: 5px;
+   top: 90px;
+   left: 140px;
+   position: absolute;
+   z-index: 1;
+}
