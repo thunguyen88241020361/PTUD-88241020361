@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Github Page - Nguyễn Huỳnh Anh Thư</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #c9dfe2;          /* nền xanh xám nhạt */
+            --surface: #ffffff;     /* khung trắng */
+            --navy: #1e3a5f;        /* xanh navy đậm */
+            --navy-2: #2b4c75;
+            --mint: #cfe6e6;        /* thẻ xanh bạc hà */
+            --mint-2: #b8dbdb;
+            --orange: #f5a54a;      /* điểm nhấn cam */
+            --orange-2: #ec8f2a;
+            --ink: #1b2838;
+            --muted: #5d6b7a;
+            --radius-lg: 28px;
+            --radius: 20px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Be Vietnam Pro', 'Segoe UI', Tahoma, sans-serif;
+            background-color: var(--bg);
+            background-image:
+                radial-gradient(circle at 10% 10%, rgba(255,255,255,.45) 0, transparent 35%),
+                radial-gradient(circle at 90% 85%, rgba(30,58,95,.08) 0, transparent 40%);
+            color: var(--ink);
+            line-height: 1.6;
+            padding: 48px 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 920px;
+            margin: 0 auto;
+            background: var(--surface);
+            border-radius: 40px;
+            box-shadow: 0 30px 60px -20px rgba(30, 58, 95, 0.35);
+            padding: 36px;
+        }
+
+        /* ===== Header / Giới thiệu bản thân ===== */
+        .profile-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 20px;
+            margin-bottom: 28px;
+        }
+
+        .profile-header .eyebrow {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--muted);
+            margin-bottom: 6px;
+        }
+
+        .profile-header h1 {
+            font-size: 34px;
+            line-height: 1.2;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            color: var(--ink);
+        }
+
+        .profile-header h1 span {
+            color: var(--orange);
+        }
+
+        .profile-header .subtitle {
+            margin-top: 8px;
+            font-size: 15px;
+            color: var(--muted);
+        }
+
+        .avatar {
+            flex-shrink: 0;
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: var(--navy);
+            color: #fff;
+            font-weight: 700;
+            font-size: 22px;
+            display: grid;
+            place-items: center;
+            position: relative;
+        }
+
+        .avatar::after {               /* chấm cam như icon thông báo */
+            content: "";
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--orange);
+            border: 3px solid var(--surface);
+        }
+
+        /* ===== Khối navy: thông tin + tiến độ ===== */
+        .hero-card {
+            background: var(--navy);
+            color: #fff;
+            border-radius: var(--radius-lg);
+            padding: 28px 30px;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 24px;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 14px 30px -12px rgba(30, 58, 95, 0.6);
+        }
+
+        .hero-card::before {           /* vòng trang trí mờ */
+            content: "";
+            position: absolute;
+            right: -60px;
+            bottom: -80px;
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            border: 30px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .hero-card h2 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 8px 16px;
+            font-size: 14.5px;
+            margin-bottom: 14px;
+        }
+
+        .info-item strong {
+            display: inline-block;
+            color: var(--orange);
+            margin-right: 5px;
+            font-weight: 600;
+        }
+
+        .info-item a {
+            color: #ffffff;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .bio {
+            font-size: 14.5px;
+            color: rgba(255, 255, 255, 0.82);
+            max-width: 560px;
+        }
+
+        .progress {
+            --value: 100;
+            position: relative;
+            z-index: 1;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background:
+                radial-gradient(closest-side, var(--navy) 76%, transparent 77%),
+                conic-gradient(var(--orange) calc(var(--value) * 1%), rgba(255,255,255,.15) 0);
+            display: grid;
+            place-items: center;
+            text-align: center;
+        }
+
+        .progress b {
+            display: block;
+            font-size: 28px;
+            line-height: 1;
+        }
+
+        .progress small {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.75);
+        }
+
+        /* ===== Danh mục bài tập ===== */
+        .content {
+            padding-top: 34px;
+        }
+
+        .section-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .section-title .count {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--navy);
+            background: var(--mint);
+            padding: 4px 12px;
+            border-radius: 999px;
+        }
+
+        .exercise-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+        }
+
+        .card {
+            background-color: var(--mint);
+            border-radius: var(--radius);
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 16px;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            background-color: var(--mint-2);
+            box-shadow: 0 16px 28px -14px rgba(30, 58, 95, 0.45);
+        }
+
+        .card .icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            background: var(--surface);
+            display: grid;
+            place-items: center;
+            font-size: 22px;
+            margin-bottom: 14px;
+            box-shadow: 0 4px 10px -4px rgba(30, 58, 95, 0.25);
+        }
+
+        .card .tag {
+            display: inline-block;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--muted);
+            margin-bottom: 2px;
+        }
+
+        .card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            line-height: 1.35;
+            color: var(--ink);
+            margin-bottom: 6px;
+        }
+
+        .card p {
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        /* Thẻ nổi bật (bài mới) - nền navy */
+        .card.featured {
+            background: var(--navy);
+        }
+
+        .card.featured:hover {
+            background: var(--navy-2);
+        }
+
+        .card.featured h3 { color: #fff; }
+        .card.featured p,
+        .card.featured .tag { color: rgba(255, 255, 255, 0.75); }
+        .card.featured .icon { background: rgba(255, 255, 255, 0.12); box-shadow: none; }
+
+        .badge-new {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            background: var(--orange);
+            color: #fff;
+            font-size: 11.5px;
+            font-weight: 700;
+            letter-spacing: .5px;
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+
+        /* Lưới 4 ô nhỏ bên trong thẻ JavaScript */
+        .sub-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .sub-box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 10px 8px;
+            background-color: var(--surface);
+            color: var(--navy);
+            text-decoration: none;
+            border-radius: 12px;
+            font-size: 13.5px;
+            font-weight: 600;
+            transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+        }
+
+        .sub-box:hover {
+            background-color: var(--navy);
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        /* Nút cam bo tròn như "Start Session" / "Log a Goal" */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background-color: var(--orange);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 11px 20px;
+            border-radius: 999px;
+            font-weight: 600;
+            font-size: 14.5px;
+            transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 6px 14px -6px rgba(236, 143, 42, 0.7);
+        }
+
+        .btn:hover {
+            background-color: var(--orange-2);
+            transform: translateY(-2px);
+        }
+
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #fff;
+            border: 1.5px solid rgba(255, 255, 255, 0.5);
+            box-shadow: none;
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        footer {
+            margin-top: 32px;
+            padding-top: 20px;
+            border-top: 2px dashed var(--mint);
+            text-align: center;
+            font-size: 13.5px;
+            color: var(--muted);
+        }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 640px) {
+            body { padding: 20px 12px; }
+            .container { padding: 24px 18px; border-radius: 30px; }
+            .profile-header h1 { font-size: 26px; }
+            .hero-card { grid-template-columns: 1fr; padding: 24px; }
+            .progress { width: 100px; height: 100px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Phần 1: Giới thiệu sơ về bản thân -->
+        <header class="profile-header">
+            <div>
+                <p class="eyebrow">Xin chào 👋</p>
+                <h1>Hành trình học Web<br>của <span>Anh Thư</span></h1>
+                <p class="subtitle">Sinh viên ngành Thương mại điện tử — Đại học Kinh tế TP.HCM (UEH)</p>
+            </div>
+            <div class="avatar" aria-hidden="true">AT</div>
+        </header>
+
+        <section class="hero-card">
+            <div>
+                <h2>Nguyễn Huỳnh Anh Thư</h2>
+                <div class="info-grid">
+                    <div class="info-item"><strong>MSSV:</strong> 88241020361</div>
+                    <div class="info-item"><strong>GitHub:</strong> <a href="https://github.com/thunguyen88241020361/PTUD-88241020361" target="_blank" rel="noopener">thunguyen88241020361</a></div>
+                </div>
+                <p class="bio">
+                    Xin chào! Mình là Anh Thư, hiện đang theo học chuyên ngành Thương mại điện tử tại UEH. Mình yêu thích việc xây dựng giao diện web, phân tích nghiệp vụ và vận hành các nền tảng thương mại điện tử. Dưới đây là trang tổng hợp các bài tập thực hành của mình.
+                </p>
+            </div>
+            <div class="progress" style="--value: 100;">
+                <div><b>8</b><small>bài tập</small></div>
+            </div>
+        </section>
+
+        <!-- Phần 2: Danh mục các bài tập -->
+        <main class="content">
+            <h2 class="section-title">Danh mục bài tập <span class="count">8 mục</span></h2>
+
+            <div class="exercise-list">
+                <!-- Mục 1: Bài tập giới thiệu bản thân -->
+                <div class="card">
+                    <div>
+                        <div class="icon">🙋‍♀️</div>
+                        <span class="tag">Bài 1</span>
+                        <h3>Giới thiệu bản thân</h3>
+                        <p>Trang web cá nhân trình bày thông tin chi tiết, kỹ năng, chứng chỉ, sở thích và định hướng nghề nghiệp.</p>
+                    </div>
+                    <a href="Gioi-Thieu/index.html" class="btn">Xem bài tập &rarr;</a>
+                </div>
+
+                <!-- Mục 2: Bài tập Lab 04 -->
+                <div class="card">
+                    <div>
+                        <div class="icon">🎨</div>
+                        <span class="tag">Bài 2 · Lab 04</span>
+                        <h3>CSS Cơ bản</h3>
+                        <p>Tổng hợp bài thực hành CSS từ Exercise 4.1 đến 4.13.</p>
+                    </div>
+                    <a href="CSS-CoBan/index.html" class="btn">Xem bài tập &rarr;</a>
+                </div>
+
+                <!-- Mục 3: Bài tập CSS Nâng cao (MỚI) -->
+                <div class="card">
+                    <span class="badge-new">MỚI</span>
+                    <div>
+                        <div class="icon">📐</div>
+                        <span class="tag">Bài 3 · Lab 07</span>
+                        <h3>CSS Nâng cao</h3>
+                        <p>Positioning, float, bố cục nhiều cột, responsive, transform, transition, filter, animation và Bootstrap grid (Exercise 7.1 – 7.19).</p>
+                    </div>
+                    <a href="CSS-NangCao/index.html" class="btn">Xem bài tập &rarr;</a>
+                </div>
+
+                <!-- Mục 4: Bài tập JavaScript -->
+                <div class="card">
+                    <div>
+                        <div class="icon">⚡</div>
+                        <span class="tag">Bài 4</span>
+                        <h3>JavaScript</h3>
+                        <p>Các bài thực hành lập trình JavaScript cơ bản:</p>
+                    </div>
+                    <div class="sub-grid">
+                        <a href="JS/anhhung/index.html" class="sub-box">Bài tập Anh Hùng</a>
+                        <a href="JS/Lab-08/index.html" class="sub-box">Lab 8</a>
+                        <a href="JS/Lab-09/index.html" class="sub-box">Lab 9</a>
+                        <a href="JS/Lab-10/index.html" class="sub-box">Lab 10</a>
+                    </div>
+                </div>
+
+                <!-- Mục 5: Advance FE -->
+                <div class="card">
+                    <div>
+                        <div class="icon">🚀</div>
+                        <span class="tag">Bài 5</span>
+                        <h3>Advance FE</h3>
+                        <p>Các bài thực hành lập trình Front-end nâng cao.</p>
+                    </div>
+                    <a href="Advance-FE/bai-tap-1/index.html" class="btn">Bài tập 1 trên lớp &rarr;</a>
+                </div>
+
+                <!-- Mục 6: Advance Front-end 2 (MỚI) -->
+                <div class="card">
+                    <span class="badge-new">MỚI</span>
+                    <div>
+                        <div class="icon">🛠️</div>
+                        <span class="tag">Bài 6</span>
+                        <h3>Advance Front-end 2</h3>
+                        <p>Bài thực hành Front-end nâng cao phần 2.</p>
+                    </div>
+                    <!-- Đổi đường dẫn cho đúng thư mục của bạn -->
+                    <a href="Advance-FE-2/index.html" class="btn">Bài tập trên lớp &rarr;</a>
+                </div>
+
+                <!-- Mục 7: LMS - ASP.NET Core (MỚI) -->
+                <div class="card featured">
+                    <span class="badge-new">MỚI</span>
+                    <div>
+                        <div class="icon">🎓</div>
+                        <span class="tag">Bài 7 · ASP.NET Core</span>
+                        <h3>LMS – Hệ thống quản lý học tập</h3>
+                        <p>Ứng dụng web LMS xây dựng bằng ASP.NET Core theo mô hình MVC.</p>
+                    </div>
+                    <!-- Đổi đường dẫn cho đúng thư mục / link demo của bạn -->
+                    <div class="btn-group">
+                        <a href="ASP-CORE/index.html" class="btn">Xem bài tập &rarr;</a>
+                        <a href="https://github.com/thunguyen88241020361/PTUD-88241020361/tree/main/ASP-CORE" target="_blank" rel="noopener" class="btn btn-outline">Mã nguồn</a>
+                    </div>
+                </div>
+
+                <!-- Mục 8: NodeJS trên lớp (MỚI) -->
+                <div class="card">
+                    <span class="badge-new">MỚI</span>
+                    <div>
+                        <div class="icon">🟢</div>
+                        <span class="tag">Bài 8 · Node.js</span>
+                        <h3>NodeJS trên lớp</h3>
+                        <p>Các bài thực hành lập trình phía server với Node.js trên lớp.</p>
+                    </div>
+                    <a href="https://github.com/thunguyen88241020361/PTUD-88241020361/tree/main/NodeJS" target="_blank" rel="noopener" class="btn">Xem trên GitHub &rarr;</a>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            &copy; 2026 Nguyễn Huỳnh Anh Thư. Lưu trữ và triển khai trên GitHub Pages.
+        </footer>
+    </div>
+
+</body>
+</html>
